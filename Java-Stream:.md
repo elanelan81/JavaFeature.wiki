@@ -41,7 +41,8 @@ All the Java Stream API interfaces and classes are in the java.util.stream packa
 [Functional Interfaces in Java 8 Stream]
 Some of the commonly used functional interfaces in the Java 8 Stream API methods are:
 
-**Function and BiFunction: **
+**Function and BiFunction:**
+
 Function represents a function that takes one type of argument and returns another type of argument. 
 Function<T, R> is the generic form where T is the type of the input to the function and R is the type of the result of the function. 
 For handling primitive types, there are specific Function interfaces - ToIntFunction, ToLongFunction, ToDoubleFunction, ToIntBiFunction, ToLongBiFunction, ToDoubleBiFunction, LongToIntFunction, LongToDoubleFunction, IntToLongFunction, IntToDoubleFunction etc. 
@@ -52,7 +53,7 @@ IntStream flatMapToInt(Function<? super T, ? extends IntStream> mapper) - simila
 <A> A[] toArray(IntFunction<A[]> generator)
 <U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner)
 
-**Predicate and BiPredicate: **
+**Predicate and BiPredicate:**
 It represents a predicate against which elements of the stream are tested. This is used to filter elements from the java stream. Just like Function, there are primitive specific interfaces for int, long and double. Some of the Stream methods where Predicate or BiPredicate specializations are used are:
 Stream<T> filter(Predicate<? super T> predicate)
 boolean anyMatch(Predicate<? super T> predicate)
