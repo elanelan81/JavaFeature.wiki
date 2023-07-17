@@ -24,7 +24,7 @@ We just want to know the sum of integers but we would also have to provide how t
 The program is sequential in nature, there is no way we can do this in parallel easily.
 There is a lot of code to do even a simple task.
 
-[Collections and Java Stream]
+**[Collections and Java Stream]**
 A collection is an in-memory data structure to hold values and before we start using collection, all the values should have been populated.
 Whereas a java Stream is a data structure that is computed on-demand.
 Java Stream doesn’t store data, it operates on the source data structure (collection and array) and produce pipelined data that we can use and perform specific operations. 
@@ -41,7 +41,7 @@ All the Java Stream API interfaces and classes are in the java.util.stream packa
 [Functional Interfaces in Java 8 Stream]
 Some of the commonly used functional interfaces in the Java 8 Stream API methods are:
 
-Function and BiFunction: 
+**Function and BiFunction: **
 Function represents a function that takes one type of argument and returns another type of argument. 
 Function<T, R> is the generic form where T is the type of the input to the function and R is the type of the result of the function. 
 For handling primitive types, there are specific Function interfaces - ToIntFunction, ToLongFunction, ToDoubleFunction, ToIntBiFunction, ToLongBiFunction, ToDoubleBiFunction, LongToIntFunction, LongToDoubleFunction, IntToLongFunction, IntToDoubleFunction etc. 
@@ -52,24 +52,25 @@ IntStream flatMapToInt(Function<? super T, ? extends IntStream> mapper) - simila
 <A> A[] toArray(IntFunction<A[]> generator)
 <U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner)
 
-Predicate and BiPredicate: 
+**Predicate and BiPredicate: **
 It represents a predicate against which elements of the stream are tested. This is used to filter elements from the java stream. Just like Function, there are primitive specific interfaces for int, long and double. Some of the Stream methods where Predicate or BiPredicate specializations are used are:
 Stream<T> filter(Predicate<? super T> predicate)
 boolean anyMatch(Predicate<? super T> predicate)
 boolean allMatch(Predicate<? super T> predicate)
 boolean noneMatch(Predicate<? super T> predicate)
 
-Consumer and BiConsumer: 
+**Consumer and BiConsumer: **
 It represents an operation that accepts a single input argument and returns no result. It can be used to perform some action on all the elements of the java stream. Some of the Java 8 Stream methods where Consumer, BiConsumer or it’s primitive specialization interfaces are used are:
 Stream<T> peek(Consumer<? super T> action)
 void forEach(Consumer<? super T> action)
 void forEachOrdered(Consumer<? super T> action)
 
-Supplier: Supplier represent an operation through which we can generate new values in the stream. Some of the methods in Stream that takes Supplier argument are:
+**Supplier: **
+Supplier represent an operation through which we can generate new values in the stream. Some of the methods in Stream that takes Supplier argument are:
 public static<T> Stream<T> generate(Supplier<T> s)
 <R> R collect(Supplier<R> supplier,BiConsumer<R, ? super T> accumulator,BiConsumer<R, R> combiner)
 
-[java.util.Optional]
+**[java.util.Optional]**
 Java Optional is a container object which may or may not contain a non-null value. If a value is present, isPresent() will return true and get() will return the value. Stream terminal operations return Optional object. Some of these methods are:
 
 Optional<T> reduce(BinaryOperator<T> accumulator)
@@ -78,13 +79,13 @@ Optional<T> max(Comparator<? super T> comparator)
 Optional<T> findFirst()
 Optional<T> findAny()
 
-[java.util.Spliterator]
+**[java.util.Spliterator]**
 For supporting parallel execution in Java 8 Stream API, Spliterator interface is used. Spliterator trySplit method returns a new Spliterator that manages a subset of the elements of the original Spliterator.
 
-[Java Stream Intermediate and Terminal Operations]
+**[Java Stream Intermediate and Terminal Operations]**
 
 Java Stream API operations that returns a new Stream are called intermediate operations. Most of the times, these operations are lazy in nature, so they start producing new stream elements and send it to the next operation. Intermediate operations are never the final result producing operations. Commonly used intermediate operations are filter and map. Java 8 Stream API operations that returns a result or produce a side effect. Once the terminal method is called on a stream, it consumes the stream and after that we can’t use stream. Terminal operations are eager in nature i.e they process all the elements in the stream before returning the result. Commonly used terminal methods are forEach, toArray, min, max, findFirst, anyMatch, allMatch etc. You can identify terminal methods from the return type, they will never return a Stream.
 
-[Java Stream Short Circuiting Operations]
+**[Java Stream Short Circuiting Operations]**
 An intermediate operation is called short circuiting, if it may produce finite stream for an infinite stream. For example limit() and skip() are two short circuiting intermediate operations. A terminal operation is called short circuiting, if it may terminate in finite time for infinite stream. For example anyMatch, allMatch, noneMatch, findFirst and findAny are short circuiting terminal operations.
 
