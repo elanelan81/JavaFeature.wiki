@@ -1,9 +1,9 @@
 
-Java Stream:
+**Java Stream:**
 A new java.util.stream has been added in Java 8 to perform filter/map/reduce like operations with the collection. 
 Stream API will allow sequential as well as parallel execution. This is one of the best features for me because I work a lot with Collections and usually with Big Data, we need to filter out them based on some conditions.
 
-[Java Stream]
+**[Java Stream]**
 Before we look into Java Stream API Examples, let’s see why it was required. Suppose we want to iterate over a list of integers and find out sum of all the integers greater than 10. Prior to Java 8, the approach to do it would be:
 
 private static int sumIterator(List<Integer> list) {
