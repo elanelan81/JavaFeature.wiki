@@ -6,16 +6,16 @@ Stream API will allow sequential as well as parallel execution. This is one of t
 **[Java Stream]**
 Before we look into Java Stream API Examples, let’s see why it was required. Suppose we want to iterate over a list of integers and find out sum of all the integers greater than 10. Prior to Java 8, the approach to do it would be:
 
-private static int sumIterator(List<Integer> list) {
-	Iterator<Integer> it = list.iterator();
-	int sum = 0;
-	while (it.hasNext()) {
-		int num = it.next();
-		if (num > 10) {
-			sum += num;
-		}
-	}
-	return sum;
+private static int sumIterator(List<Integer> list) { 
+	Iterator<Integer> it = list.iterator(); 
+	int sum = 0; 
+	while (it.hasNext()) { 
+		int num = it.next(); 
+		if (num > 10) { 
+			sum += num; 
+		} 
+	} 
+	return sum; 
 }
 
 There are three major problems with the above approach:
